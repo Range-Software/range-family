@@ -11,6 +11,10 @@
 Application::Application(int &argc, char **argv)
     : RApplication{argc,argv}
 {
+    // AI chat and Cloud AI queries are implemented, so AI settings are offered
+    // and AI agent settings are loaded and stored.
+    this->applicationSettings->setAiSupported(true);
+
     // Set translator names
     this->translatorNames << "family";
     this->translatorNames << "range-family-lib";
