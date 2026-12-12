@@ -107,13 +107,16 @@ MainWindow::MainWindow(Session *session,
         }
     }
 
-    if (!this->restoreGeometry(this->applicationSettings->value("mainWindow/geometry").toByteArray()))
+    if (this->isFirstRun || !this->restoreGeometry(this->applicationSettings->value("mainWindow/geometry").toByteArray()))
     {
-        // First start: window covers most of the screen.
-        const QRect available = this->screen()->availableGeometry();
-        const QSize size(available.width() * 4 / 5,available.height() * 4 / 5);
-        this->resize(size);
-        this->move(available.left() + (available.width() - size.width()) / 2,available.top() + (available.height() - size.height()) / 2);
+        // First run of this version or no stored geometry: use 70 % of the screen and center the window.
+        if (QScreen *screen = QGuiApplication::primaryScreen())
+        {
+            QRect screenRect = screen->availableGeometry();
+            QSize windowSize(qRound(screenRect.width() * 0.7), qRound(screenRect.height() * 0.7));
+            this->resize(windowSize);
+            this->move(screenRect.center() - QPoint(windowSize.width() / 2, windowSize.height() / 2));
+        }
     }
     if (!this->restoreState(this->applicationSettings->value("mainWindow/windowState").toByteArray(),windowStateVersion))
     {

@@ -4,6 +4,8 @@
 
 - `family-tool --help` leaves out sections which have no options, and its usage line
   lists only the kinds of arguments the tool accepts
+- On the first start of a new version the main window opens centered at 70 % of the
+  screen size; otherwise its last size and position are restored
 
 ### Bug fixes
 
