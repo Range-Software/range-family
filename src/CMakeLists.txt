@@ -253,7 +253,8 @@ elseif(APPLE)
     set(DEPLOY_COMMAND
         ${MACDEPLOYQT_EXECUTABLE}
         ${APP_DIR_NEW}
-        -executable=${APP_DIR_NEW}/Contents/MacOS/family-tool
+        # Debug builds name the binary family-tool_debug (see set_debug_suffix_if_needed).
+        -executable=${APP_DIR_NEW}/Contents/MacOS/$<TARGET_FILE_NAME:family-tool>
     )
 
     add_custom_target(deploy-qt ALL

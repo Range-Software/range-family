@@ -1,3 +1,30 @@
+## Version 1.3.1
+
+### Improvements
+
+- `family-tool --help` leaves out sections which have no options, and its usage line
+  lists only the kinds of arguments the tool accepts
+
+### Bug fixes
+
+- Cloud authentication tokens were written to the log in plain text as part of request
+  URLs; the token value is now shown as `<hidden>`
+- AI services (AI chat, Cloud AI queries, AI agent settings) remain available with
+  range-gui-lib v1.4, which offers them only to applications that declare AI support
+- Debug builds on macOS failed to deploy Qt libraries for the embedded `family-tool`,
+  because the deployment looked for `family-tool` instead of `family-tool_debug`
+
+### Submodules
+
+- range-ai-lib @ v1.2.0
+- range-base-lib @ v1.3.0
+- range-build-tools @ v1.2.0
+- range-cloud-lib @ v1.5.0
+- range-family-lib @ v1.2.0
+- range-gui-lib @ v1.4.1
+
+---
+
 ## Version 1.3.0
 
 ### Compatibility

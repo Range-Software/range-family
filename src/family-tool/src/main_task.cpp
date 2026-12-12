@@ -154,7 +154,7 @@ void MainTask::run()
 
         validOptions.append(RArgumentOption("sort-path",RArgumentOption::String,QVariant(),"Sort path (e.g. 'last-name' or 'person/name/last-name')",RArgumentOption::Optional,false));
 
-        RArgumentsParser argumentsParser(Application::arguments(),validOptions,false);
+        RArgumentsParser argumentsParser(Application::arguments(),validOptions,RArgumentsParser::Files::None);
 
         if (argumentsParser.isSet("help"))
         {
